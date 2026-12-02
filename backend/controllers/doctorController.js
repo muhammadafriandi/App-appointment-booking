@@ -212,7 +212,7 @@ const doctorDashboard = async (req, res) => {
 const doctorProfile = async (req, res) => {
   try {
 
-    const { docId } = req.body
+    const docId = req.body
     const profileData = await doctorModel.findById(docId).select('-password')
 
     res.json({ succes: true, profileData })
